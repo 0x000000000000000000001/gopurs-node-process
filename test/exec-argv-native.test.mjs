@@ -16,9 +16,9 @@ const modes = [
 test("execArgv separates engine options from application arguments on both targets", async t => {
   assert.ok(modes.length > 0, "GOPURS_TEST_MODES must select js or native-parallel");
   const workspace = createWorkspace();
-  let passed = false;
+  let completed = 0;
   t.after(() => {
-    if (passed && process.env.GOPURS_TEST_KEEP_WORKSPACE !== "1") rmSync(workspace, { recursive: true, force: true });
+    if (completed === modes.length && process.env.GOPURS_TEST_KEEP_WORKSPACE !== "1") rmSync(workspace, { recursive: true, force: true });
     else t.diagnostic(`Process fixture retained: ${workspace}`);
   });
   const typedBin = join(workspace, "typed-bin");
@@ -63,10 +63,10 @@ console.log("JavaScript execArgv contract verified");
     run("spago", ["build", "-q", "--offline"], directory, modeEnv);
     for (const profile of ["release", "dev"]) {
       run(process.env.GOPURS_TEST_COMPILER ?? join(root, "bin/gopurs"), [`--${profile}`, "--main", "Main"], directory, modeEnv);
-      const output = run("go", ["run", "./main", "--no-warnings", "application-argument"], join(directory, "output"),
-        { ...modeEnv, NODE_OPTIONS: "--no-warnings" });
+      const output = run("go", ["run", "-mod=readonly", "./main", "--no-warnings", "application-argument"], join(directory, "output"),
+        { ...modeEnv, NODE_OPTIONS: "--no-warnings", GOPROXY: "off", GONOPROXY: "none", GOSUMDB: "off", GOTOOLCHAIN: "local" });
       assert.equal(output, "Native execArgv: empty engine options, application arguments preserved\n");
     }
+    completed++;
   });
-  passed = true;
 });

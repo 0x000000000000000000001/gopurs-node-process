@@ -1,12 +1,12 @@
 package Process
 
 import (
-	"os"
-	"strings"
-	"runtime"
-	"unsafe"
-	"time"
 	"gopurs/output/gopurs_runtime"
+	"os"
+	"runtime"
+	"strings"
+	"time"
+	"unsafe"
 )
 
 var startTime = time.Now()
@@ -117,8 +117,10 @@ func UnsetEnvImpl(keyVal interface{}) interface{} {
 	return nil
 }
 
-func ExecArgv(_ interface{}) interface{} {
-	panic("Not implemented: execArgv")
+// ExecArgv reports Node engine options, which do not exist in a native Go
+// executable. Application arguments remain available through Argv.
+func ExecArgv() []string {
+	return []string{}
 }
 
 func ExecPath(_ interface{}) string {

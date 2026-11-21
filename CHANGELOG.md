@@ -9,6 +9,8 @@ Breaking changes:
 New features:
 
 Bugfixes:
+- Implement native `execArgv` as an empty array of Node engine options,
+  preserving application arguments in `argv` instead of raising a panic.
 
 Other improvements:
 

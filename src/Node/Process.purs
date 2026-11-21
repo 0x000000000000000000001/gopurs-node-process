@@ -333,6 +333,8 @@ unsetEnv key = runEffectFn1 unsetEnvImpl key
 foreign import unsetEnvImpl :: EffectFn1 (String) (Unit)
 
 -- | Get a copy of the Node-specific options passed to the `node` executable.
+-- | On the Go target this is empty: the native executable has no Node engine
+-- | options. Application arguments are available through `argv` instead.
 foreign import execArgv :: Effect (Array String)
 
 -- | The absolute pathname of the `node` executable that started the
