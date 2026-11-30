@@ -6,7 +6,6 @@ import (
 	"runtime"
 	"strings"
 	"time"
-	"unsafe"
 )
 
 var startTime = time.Now()
@@ -30,7 +29,7 @@ func Argv(_ interface{}) interface{} {
 	for i, arg := range os.Args {
 		arr[i] = gopurs_runtime.Str(arg)
 	}
-	return gopurs_runtime.Value{Type: gopurs_runtime.TypeArray, UnsafePtr: unsafe.Pointer(&arr)}
+	return gopurs_runtime.Array(arr)
 }
 
 func Argv0(_ interface{}) interface{} {
