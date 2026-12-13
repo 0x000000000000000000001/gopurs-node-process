@@ -1,12 +1,23 @@
 # gopurs-node-process
 
+Go adaptation of the `Node.Process` and `Node.Platform` PureScript library
+(`purescript-node-process`). The public API is in `src/Node/`; the sibling `.go`
+file supplies the Go FFI backed by Go's `os`, `os/signal`, `runtime`, and
+`syscall` packages alongside `Node.EventEmitter` and `Node.Stream`, and the
+`.js` file keeps JavaScript FFI parity.
+
 ## Local Go development
 
 This checkout is part of the gopurs library family. Use the
 [local Go development guide](../gopurs/README.md#develop-one-library-locally)
-for toolchain setup, sibling dependencies, Spago configuration and Go commands.
-The existing npm, Bower and Dhall commands below retain their JavaScript or
-upstream roles.
+for toolchain setup, sibling dependencies, Spago configuration (`spago.yaml`),
+and Go commands. Run the PureScript test suite (`Test.Main`) and the standalone
+`execArgv` regression with:
+
+```sh
+./bin/test
+./bin/test --dev
+```
 
 ## Native process arguments
 
@@ -18,35 +29,22 @@ an empty set of engine options, not a fallback for a failed operation.
 
 Use `argv` for the native executable name followed by its application
 arguments. Passing `--no-warnings` to that executable leaves it in `argv`;
-it does not become an engine option. `NODE_OPTIONS`, Go build flags and Go
+it does not become an engine option. `NODE_OPTIONS`, Go build flags, and Go
 runtime environment variables are not included in `execArgv`.
 
 The JavaScript FFI retains the Node contract and returns a copy of
-`process.execArgv`. The native regression compiles a real PureScript caller
-in release and dev, checks repeated calls, and preserves application
-arguments that resemble Node options:
+`process.execArgv`. The standalone native regression compiles a PureScript
+caller in release and dev profiles, checks repeated calls, and preserves
+application arguments that resemble Node options:
 
 ```sh
 node --test test/exec-argv-native.test.mjs
 ```
 
-Run this from a development checkout with the sibling compiler and library
-ports available. `GOPURS_PURS` can select the matching typed frontend;
-`GOPURS_TEST_MODES=js` or `native-parallel` selects one compiler host.
-
-
-[![Latest release](http://img.shields.io/github/release/purescript-node/purescript-node-process.svg)](https://github.com/purescript-node/purescript-node-process/releases)
-[![Build status](https://github.com/purescript-node/purescript-node-process/workflows/CI/badge.svg?branch=master)](https://github.com/purescript-node/purescript-node-process/actions?query=workflow%3ACI+branch%3Amaster)
-[![Pursuit](https://pursuit.purescript.org/packages/purescript-node-process/badge)](https://pursuit.purescript.org/packages/purescript-node-process)
+## Overview
 
 The Node.js global `process` object in PureScript.
 
-## Installation
-
-```
-spago install node-process
-```
-
 ## Documentation
 
-Module documentation is [published on Pursuit](http://pursuit.purescript.org/packages/purescript-node-process).
+Module documentation is [published on Pursuit](https://pursuit.purescript.org/packages/purescript-node-process).
